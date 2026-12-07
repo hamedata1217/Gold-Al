@@ -95,11 +95,13 @@
         throw new Error("آخرین کندل یک‌دقیقه‌ای تازه نیست؛ سیگنال زنده صادر نمی‌شود.");
       }
       const a=map["1m"].ind,b=map["5m"].ind,c=map["15m"].ind;
-      // Strict confirmation: all three timeframes must independently agree.
-      const bullishCount=[a,b,c].filter(x=>x.score>=1).length;
-      const bearishCount=[a,b,c].filter(x=>x.score<=-1).length;
-      const buy=a.score>=1&&b.score>=1&&c.score>=1;
-      const sell=a.score<=-1&&b.score<=-1&&c.score<=-1;
+      // Require at least 3 of 4 checks to agree on every timeframe.
+      // This reduces weak one-indicator signals on the 1m entry chart.
+      const MIN_CONFIRMATION_SCORE=3;
+      const bullishCount=[a,b,c].filter(x=>x.score>=MIN_CONFIRMATION_SCORE).length;
+      const bearishCount=[a,b,c].filter(x=>x.score<=-MIN_CONFIRMATION_SCORE).length;
+      const buy=a.score>=MIN_CONFIRMATION_SCORE&&b.score>=MIN_CONFIRMATION_SCORE&&c.score>=MIN_CONFIRMATION_SCORE;
+      const sell=a.score<=-MIN_CONFIRMATION_SCORE&&b.score<=-MIN_CONFIRMATION_SCORE&&c.score<=-MIN_CONFIRMATION_SCORE;
       const side=buy?"BUY":sell?"SELL":"NONE";
       const alignment=Math.abs(a.score)+Math.abs(b.score)+Math.abs(c.score);
       set("tf1State",(a.score>0?"صعودی":a.score<0?"نزولی":"خنثی")+" · RSI "+a.rsi.toFixed(0));
