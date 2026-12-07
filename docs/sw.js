@@ -1,5 +1,5 @@
-const CACHE = "gold-ai-shell-v27";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./chart.js?v=16", "./analysis.js?v=14"];
+const CACHE = "gold-ai-shell-v28";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./chart.js?v=16", "./analysis.js?v=15"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
